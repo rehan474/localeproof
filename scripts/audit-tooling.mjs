@@ -4,11 +4,8 @@ import { join } from 'node:path'
 
 // Temporary, visible exceptions for build-only dependencies with no upstream fix.
 // Production dependencies are audited independently without these exceptions.
-const accepted = new Set([
-  'https://github.com/advisories/GHSA-vfj7-8cjw-p6xm',
-  'https://github.com/advisories/GHSA-86w9-cpqp-85rv',
-])
-const expiry = Date.parse('2026-11-21T00:00:00Z')
+const accepted = new Set(['https://github.com/advisories/GHSA-vfj7-8cjw-p6xm'])
+const expiry = Date.parse('2027-02-24T00:00:00Z')
 const result = spawnSync('npm', ['audit', '--json'], { encoding: 'utf8' })
 if (result.error || ![0, 1].includes(result.status))
   throw new Error('Dependency audit failed to run.')
@@ -42,7 +39,7 @@ function inspect(directory) {
 }
 inspect('.output/server')
 const summary = advisories.length
-  ? `Build tooling has ${new Set(advisories.map((item) => item.url)).size} known advisories, reviewed until 2026-11-21. See SECURITY.md. Production audits have no exceptions.`
+  ? `Build tooling has ${new Set(advisories.map((item) => item.url)).size} known advisories, reviewed until 2027-02-24. See SECURITY.md. Production audits have no exceptions.`
   : 'No build tooling advisories reported.'
 console.log(summary)
 if (process.env.GITHUB_STEP_SUMMARY)
