@@ -3,6 +3,7 @@ import { validToken } from '../../lib/auth.mjs'
 import { createRateLimiter } from '../../lib/rate-limit.mjs'
 const permit = createRateLimiter()
 export function requireOwner(event: H3Event) {
+  setHeader(event, 'Cache-Control', 'no-store')
   if (!permit(event.node.req.socket.remoteAddress || 'unknown'))
     throw createError({
       statusCode: 429,

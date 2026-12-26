@@ -19,6 +19,6 @@ export default defineNuxtConfig({
   },
   nitro: { preset: process.env.VERCEL ? 'vercel' : 'node-server', externals: { external: ['pg'] } },
   routeRules: {
-    '/api/**': { headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } },
+    '/api/**': { headers: { 'X-Content-Type-Options': 'nosniff' } },
   },
 })
