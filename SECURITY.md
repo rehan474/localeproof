@@ -23,7 +23,8 @@ transitive tooling dependencies, with no patched version listed upstream:
 The earlier node-forge advisory
 ([GHSA-86w9-cpqp-85rv](https://github.com/advisories/GHSA-86w9-cpqp-85rv)) is
 fixed by updating node-forge to 1.4.5 in the lockfile, so its exception is
-removed.
+removed. Overrides also move transitive tar and minimatch copies to patched
+major versions (tar 8, minimatch 11) ahead of upstream ranges.
 
 Nuxt is a development dependency: production runs the built Node server, not
 the Nuxt CLI, and braces is not present in the inspected server artifact.
