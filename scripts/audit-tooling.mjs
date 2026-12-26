@@ -18,10 +18,12 @@ const advisories = Object.values(report.vulnerabilities).flatMap((item) =>
 const unexpected = advisories.filter(
   (item) => !accepted.has(item.url) || item.severity === 'critical',
 )
-if (unexpected.length)
-  throw new Error(
-    `Unreviewed dependency advisories: ${unexpected.map((item) => item.url).join(', ')}`,
-  )
+if (unexpected.length) {
+  const urls = [...new Set(unexpected.map((item) => item.url))]
+  if (process.env.GITHUB_ACTIONS)
+    console.log(`::error::Unreviewed dependency advisories: ${urls.join(', ')}`)
+  throw new Error(`Unreviewed dependency advisories: ${urls.join(', ')}`)
+}
 if (advisories.length && Date.now() >= expiry)
   throw new Error('Build-tool advisory review has expired. Reassess upstream fixes.')
 
